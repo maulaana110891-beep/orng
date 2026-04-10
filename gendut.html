@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adobe Premiere Pro | Software Edit Video Profesional</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --adobe-bg: #000000;
+            --adobe-card: #141414;
+            --adobe-blue: #1473e6;
+            --adobe-blue-hover: #0d59b3;
+            --adobe-purple: #9246ff;
+            --text-main: #ffffff;
+            --text-secondary: #b3b3b3;
+            --nav-height: 64px;
+            --border-color: #333333;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--adobe-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        /* --- Typography Helpers --- */
+        .gradient-text {
+            background: linear-gradient(90deg, #1473e6, #a155ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            height: var(--nav-height);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            height: 56px;
+            border-bottom: 1px solid #444;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .logo svg { width: 32px; height: 32px; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--text-main); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-ghost { background: transparent; color: var(--text-main); }
+        .btn-primary { background: var(--adobe-blue); color: #fff; }
+        .btn-primary:hover { background: var(--adobe-blue-hover); transform: scale(1.05); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding-top: var(--nav-height);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 70% 30%, #1a1435 0%, #000 70%);
+            z-index: -1;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-visual {
+            position: relative;
+            background: var(--adobe-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            aspect-ratio: 16/10;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        /* --- Stats Section --- */
+        .stats {
+            padding: 80px 40px;
+            border-top: 1px solid var(--border-color);
+            background: #050505;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .stat-item h2 { font-size: 3rem; font-weight: 800; color: var(--adobe-blue); }
+        .stat-item p { color: var(--text-secondary); font-size: 1rem; }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 120px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+        .section-header p { color: var(--text-secondary); font-size: 1.2rem; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--adobe-card);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--adobe-blue);
+            background: #1a1a1a;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(20, 115, 230, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .feature-card p { color: var(--text-secondary); }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px 40px 40px;
+            background: #000;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .footer-col h4 { margin-bottom: 25px; font-weight: 700; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+        .footer-col a:hover { color: #fff; }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 968px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin: 0 auto 40px; }
+            .nav-links { display: none; }
+            .stats-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <svg viewBox="0 0 512 512">
+                    <rect width="512" height="512" rx="64" fill="#00005b"/>
+                    <path d="M112 112h144c53 0 96 43 96 96s-43 96-96 96h-64v96h-80V112zm80 80v32h64c8.8 0 16-7.2 16-16s-7.2-16-16-16h-64z" fill="#00c0ff"/>
+                </svg>
+                <span>Adobe Premiere Pro</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#fitur">Fitur</a></li>
+                <li><a href="#belajar">Pelajari</a></li>
+                <li><a href="#dukungan">Dukungan</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-ghost">Masuk</button>
+            <button class="btn btn-primary">Uji Coba Gratis</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Edit video yang <br><span class="gradient-text">selangkah lebih maju.</span></h1>
+                <p>Premiere Pro adalah perangkat lunak penyuntingan video standar industri untuk film, TV, dan web. Ubah rekaman mentah menjadi produksi yang luar biasa.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" style="padding: 16px 40px; font-size: 1.1rem;">Beli Sekarang</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Mockup interface -->
+                <div style="padding: 20px; color: #444; font-size: 0.8rem; text-align: center;">
+                    [Pratinjau Antarmuka Adobe Premiere Pro]
+                    <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 10px;">
+                        <div style="height: 10px; background: #333; width: 80%; border-radius: 5px;"></div>
+                        <div style="height: 10px; background: #333; width: 60%; border-radius: 5px;"></div>
+                        <div style="height: 10px; background: var(--adobe-blue); width: 90%; border-radius: 5px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2 id="count1">0</h2>
+                <p>Pengguna Aktif</p>
+            </div>
+            <div class="stat-item">
+                <h2 id="count2">0</h2>
+                <p>Penghargaan Industri</p>
+            </div>
+            <div class="stat-item">
+                <h2 id="count3">0</h2>
+                <p>Tersedia di Negara</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="fitur">
+        <div class="section-header">
+            <h2>Dibuat untuk Kreativitas Tanpa Batas</h2>
+            <p>Alat pintar bertenaga AI untuk membantu Anda mengedit lebih cepat.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon-box">⚡</div>
+                <h3>Alur Kerja Proxy</h3>
+                <p>Edit rekaman beresolusi tinggi dengan lancar menggunakan file ringan yang terhubung otomatis ke sumber aslinya.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🎨</div>
+                <h3>Lumetrie Color</h3>
+                <p>Koreksi warna tingkat profesional dengan alat kurva dan roda warna yang memudahkan penyesuaian gradasi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🤖</div>
+                <h3>Adobe Sensei AI</h3>
+                <p>Fitur seperti Auto Reframe dan Remix Musik membantu mengotomatiskan tugas-tugas teknis yang memakan waktu.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">☁️</div>
+                <h3>Integrasi Cloud</h3>
+                <p>Bekerja secara kolaboratif dengan Team Projects dan sinkronisasi aset langsung dari Adobe Creative Cloud.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">🔊</div>
+                <h3>Essential Sound</h3>
+                <p>Panel audio yang intuitif untuk membersihkan suara latar, menyeimbangkan volume, dan meningkatkan kualitas vokal.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box">📱</div>
+                <h3>Optimasi Media Sosial</h3>
+                <p>Ekspor langsung ke YouTube, TikTok, dan Instagram dengan preset yang sudah dioptimalkan secara teknis.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#">Creative Cloud</a></li>
+                    <li><a href="#">Premiere Pro</a></li>
+                    <li><a href="#">After Effects</a></li>
+                    <li><a href="#">Photoshop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sumber Daya</h4>
+                <ul>
+                    <li><a href="#">Tutorial</a></li>
+                    <li><a href="#">Forum Komunitas</a></li>
+                    <li><a href="#">Blog Adobe</a></li>
+                    <li><a href="#">Stock Video</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Dukungan</h4>
+                <ul>
+                    <li><a href="#">Pusat Bantuan</a></li>
+                    <li><a href="#">Status Sistem</a></li>
+                    <li><a href="#">Unduh & Instal</a></li>
+                    <li><a href="#">Hubungi Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Adobe</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Keamanan</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="#">Investor</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Adobe Inc. Seluruh hak cipta dilindungi undang-undang.</p>
+            <div style="display: flex; gap: 20px;">
+                <a href="#" style="color:#666; text-decoration:none;">Privasi</a>
+                <a href="#" style="color:#666; text-decoration:none;">Syarat Penggunaan</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Counter Animation ---
+        function animateCounter(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            let current = start;
+            let range = end - start;
+            let increment = end > start ? 1 : -1;
+            let stepTime = Math.abs(Math.floor(duration / range));
+            let timer = setInterval(function() {
+                current += increment;
+                obj.innerText = current + (id === 'count1' ? 'jt+' : (id === 'count2' ? '+' : ''));
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        // Intersection Observer for stats
+        const statsSection = document.querySelector('.stats');
+        let animated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !animated) {
+                animateCounter("count1", 0, 10, 2000);
+                animateCounter("count2", 0, 50, 1500);
+                animateCounter("count3", 0, 180, 1000);
+                animated = true;
+            }
+        });
+
+        observer.observe(statsSection);
+
+        // --- Smooth Scroll ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
